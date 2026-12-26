@@ -1,5 +1,5 @@
 {{- /* Copy of the Blowfish head.html without its plug-in loops, which loaded every plug-in twice.
-       It also loads troykitch.css. */ -}}
+       It also loads troykitch.css and adds to the social cards. */ -}}
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -35,6 +35,8 @@
   {{- with .Params.photos }}{{ $image = index . 0 }}{{ end }}
   {{- if and (not $image) .Params.images }}{{ $image = index .Params.images 0 }}{{ end }}
   {{- if and (not $image) $isHome }}{{ $image = site.Params.homeImage }}{{ end }}
+  {{- /* Added: posts without a photo use the card that Micro.blog makes. */}}
+  {{- if not $image }}{{ with .Params.opengraph }}{{ with .image }}{{ $image = . }}{{ end }}{{ end }}{{ end }}
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:title" content="{{ if $isHome }}{{ site.Title }}{{ else }}{{ .Title | default site.Title | plainify | htmlUnescape }}{{ end }}">
   <meta property="og:description" content="{{ $description }}">
@@ -45,6 +47,13 @@
   <meta name="twitter:card" content="summary_large_image">
   {{- else }}
   <meta name="twitter:card" content="summary">
+  {{- end }}
+
+  {{- /* Added: credits you on Mastodon when someone shares a post there. */}}
+  {{- with site.Params.social_mastodon }}
+    {{- with findRESubmatch `^https://([^/]+)/@([^/]+)` . 1 }}
+  <meta name="fediverse:creator" content="@{{ index (index . 0) 2 }}@{{ index (index . 0) 1 }}">
+    {{- end }}
   {{- end }}
 
   {{/* Start fetching the home page image before the stylesheets load */}}
