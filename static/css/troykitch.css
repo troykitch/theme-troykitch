@@ -210,7 +210,7 @@
   width: 100%;
 }
 .mural-marker:hover,
-.mural-marker:focus-visible {
+.mural-marker:focus {
   border-color: rgb(var(--color-primary-600));
   outline: 3px solid rgb(var(--color-primary-600));
 }

@@ -5,7 +5,7 @@
   var items = Array.from(document.querySelectorAll(".mural-list li")).map(function (li) {
     var link = li.querySelector(".mural-photo");
     var img = link.querySelector("img");
-    return { link: link, large: link.href, small: img.src, alt: img.alt, lat: +li.dataset.lat, lng: +li.dataset.lng, placed: "lat" in li.dataset };
+    return { link: link, place: li.querySelector(".mural-place"), large: link.href, small: img.src, alt: img.alt, lat: +li.dataset.lat, lng: +li.dataset.lng, placed: "lat" in li.dataset };
   });
   if (!items.length) return;
 
@@ -109,6 +109,16 @@
       if (event.key !== "Enter" && event.key !== " ") return;
       event.preventDefault();
       view(items.indexOf(item));
+    });
+  });
+  // "See location" zooms this map instead of leaving for openstreetmap.org.
+  placed.forEach(function (item) {
+    item.place.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      map.setView(item.spot, 18, { animate: false });
+      box.scrollIntoView({ block: "center" });
+      item.marker.getElement().focus({ preventScroll: true });
     });
   });
   // Moving thumbnails apart can push some past the edge. Zoom out until they
