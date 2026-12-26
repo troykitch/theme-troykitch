@@ -294,3 +294,10 @@
 .mural-dialog button:focus-visible {
   outline: 2px solid rgb(var(--color-primary-400));
 }
+
+/* Home page logo: smaller, with equal space above and below */
+.h-card img.u-photo.rounded-full {
+  height: 7rem;
+  margin-bottom: 2.45rem;
+  width: 7rem;
+}

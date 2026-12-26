@@ -8,13 +8,18 @@
   <section class="mt-10 w-full grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
     {{- range (where site.RegularPages "Params.photos" "!=" nil).ByDate.Reverse }}
       {{- $page := . }}
+      {{- /* Skip photos that only existed on the old Squarespace and WordPress sites. */}}
+      {{- $photos := slice }}
+      {{- range .Params.photos }}
+        {{- if not (findRE `squarespace\.com|/wp-content/` . 1) }}{{ $photos = $photos | append . }}{{ end }}
+      {{- end }}
       {{- /* Use the photo's own description, then the post title, text, or date. */}}
       {{- $alt := "" }}
       {{- with findRESubmatch `<img[^>]*\salt="([^"]+)"` .Content 1 }}
         {{- $alt = index (index . 0) 1 | htmlUnescape | strings.TrimPrefix "Auto-generated description: " }}
       {{- end }}
       {{- $alt = $alt | default (.Title | plainify | htmlUnescape) | default (.Summary | plainify | htmlUnescape | truncate 100 | htmlUnescape | strings.TrimSpace) | default (.Date.Format "January 2, 2006") }}
-      {{- range first 1 .Params.photos }}
+      {{- range first 1 $photos }}
         <a href="{{ $page.RelPermalink }}" class="photo-tile block overflow-hidden rounded-lg">
           <img src="{{ . }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="nozoom h-full w-full object-cover">
         </a>
