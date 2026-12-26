@@ -126,6 +126,13 @@
 .woodworking-featured > p:has(img) {
   display: contents;
 }
+.woodworking-featured a:not(:has(img)) {
+  color: rgb(var(--color-primary-700));
+  text-decoration: underline;
+}
+.dark .woodworking-featured a:not(:has(img)) {
+  color: rgb(var(--color-primary-400));
+}
 .woodworking-featured br {
   display: none;
 }

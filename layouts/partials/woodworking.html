@@ -1,5 +1,6 @@
 {{- /* The woodworking page. Photos added to the page in Micro.blog appear in a
-       grid at the top. Every post in the woodworking category is listed below. */ -}}
+       grid at the top. Every post in the woodworking category is listed below.
+       To link to the list from the page, use #all-posts. */ -}}
 <div class="woodworking">
   <header class="mt-5">
     <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | safeHTML }}</h1>
@@ -9,7 +10,7 @@
   {{- end }}
   {{- with site.GetPage "/categories/woodworking" }}
     <section class="h-feed">
-      <h2 class="p-name mt-12 text-2xl font-bold text-neutral-700 dark:text-neutral-300">All woodworking posts</h2>
+      <h2 id="all-posts" class="p-name mt-12 text-2xl font-bold text-neutral-700 dark:text-neutral-300">All woodworking posts</h2>
       <ul class="woodworking-posts">
         {{- range .RegularPages.ByDate.Reverse }}
           {{- $title := .Title | plainify | htmlUnescape }}
