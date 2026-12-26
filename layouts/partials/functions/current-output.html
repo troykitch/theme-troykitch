@@ -1,0 +1,11 @@
+{{- /* The HTML output format being rendered right now. The Blowfish version
+       can't tell /archive/ from /photos/ when both are outputs of the home
+       page, so this one goes by the name of the page template. */ -}}
+{{- $name := (index templates.Current.Ancestors.Reverse 0).Name -}}
+{{- $current := .OutputFormats.Get "html" -}}
+{{- if in $name "archivehtml" -}}
+  {{- with .OutputFormats.Get "archivehtml" }}{{ $current = . }}{{ end -}}
+{{- else if in $name "photoshtml" -}}
+  {{- with .OutputFormats.Get "photoshtml" }}{{ $current = . }}{{ end -}}
+{{- end -}}
+{{- return $current -}}

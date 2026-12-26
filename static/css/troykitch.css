@@ -1,0 +1,109 @@
+/* Changes for troykitch.com, loaded after the Blowfish styles. */
+
+/* Center posts, pages, and the home page feed in one shared column. */
+#main-content > article > .max-w-prose,
+#main-content .article-content,
+#main-content .h-feed.max-w-prose:not([data-search-hide]),
+#main-content > section:not([data-search-hide]) > h2 {
+  margin-inline: auto;
+  max-width: 41rem;
+  width: 100%;
+}
+#main-content > article > section > .max-w-fit,
+#main-content .h-feed:not([data-search-hide]) .e-content {
+  max-width: none;
+  width: 100%;
+}
+
+/* The search box hint is too faint in dark mode. */
+.dark .search input::placeholder {
+  color: rgb(148, 163, 184);
+}
+
+/* Search pop-up */
+.search-dialog {
+  background: rgb(var(--color-neutral));
+  border: 1px solid rgb(var(--color-neutral-300));
+  border-radius: 0.5rem;
+  color: rgb(var(--color-neutral-900));
+  margin: 10vh auto auto;
+  max-height: 80vh;
+  max-width: 40rem;
+  padding: 0;
+  width: calc(100vw - 2rem);
+}
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.search-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+.search-dialog form {
+  border-bottom: 1px solid rgb(var(--color-neutral-300));
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+.search-dialog input {
+  background: transparent;
+  border: 1px solid rgb(var(--color-neutral-500));
+  border-radius: 0.25rem;
+  color: inherit;
+  flex: 1;
+  font-size: 1rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+}
+.search-dialog button {
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0 0.75rem;
+}
+.search-dialog p {
+  font-size: 0.875rem;
+  margin: 0;
+  padding: 0.75rem 1rem;
+}
+.search-dialog ul {
+  list-style: none;
+  margin: 0;
+  overflow-y: auto;
+  padding: 0 0.5rem 0.5rem;
+}
+.search-dialog ul:empty {
+  display: none;
+}
+.search-dialog li a {
+  border-radius: 0.375rem;
+  display: block;
+  padding: 0.5rem;
+}
+.search-dialog li a:hover,
+.search-dialog li a:focus {
+  background: rgb(var(--color-primary-100));
+}
+.search-dialog li strong,
+.search-dialog li span {
+  display: block;
+}
+.search-dialog li span {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.search-dialog :is(a, button, input):focus-visible {
+  outline: 2px solid rgb(var(--color-primary-500));
+  outline-offset: -2px;
+}
+.dark .search-dialog {
+  background: rgb(var(--color-neutral-800));
+  border-color: rgb(var(--color-neutral-600));
+  color: rgb(var(--color-neutral));
+}
+.dark .search-dialog form {
+  border-color: rgb(var(--color-neutral-600));
+}
+.dark .search-dialog li a:hover,
+.dark .search-dialog li a:focus {
+  background: rgb(var(--color-primary-900));
+}

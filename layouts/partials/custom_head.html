@@ -1,0 +1,33 @@
+{{- /* Makes the Blowfish phone menu work from the keyboard: Enter or Space opens
+       and closes it, and Escape closes it. */ -}}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var box = document.getElementById("mobile-menu-toggle");
+    if (!box) return;
+    var buttons = document.querySelectorAll('label[for="mobile-menu-toggle"]');
+    var open = buttons[0], close = buttons[1];
+
+    function set(on) {
+      box.checked = on;
+      open.setAttribute("aria-expanded", on);
+      setTimeout(function () { (on ? close : open).focus(); }, 50);
+    }
+
+    open.setAttribute("aria-expanded", "false");
+    box.addEventListener("change", function () {
+      open.setAttribute("aria-expanded", box.checked);
+    });
+    buttons.forEach(function (button) {
+      button.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        set(!box.checked);
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && box.checked) set(false);
+    });
+  });
+</script>
+{{- /* Search pop-up. */}}
+<script defer src="{{ "js/search-dialog.js" | relURL }}?{{ site.Params.theme_seconds }}" data-index="{{ "archive/index.json" | relURL }}" data-page="{{ "search/" | relURL }}"></script>

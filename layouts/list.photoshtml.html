@@ -1,0 +1,24 @@
+{{- /* Based on the Blowfish photos page, with a description on every photo so
+       screen readers can name the links. The "Categories to leave off the
+       Photos page" setting isn't supported here. */ -}}
+{{ define "main" }}
+  <header class="mt-5">
+    <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">Photos</h1>
+  </header>
+  <section class="mt-10 w-full grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
+    {{- range (where site.RegularPages "Params.photos" "!=" nil).ByDate.Reverse }}
+      {{- $page := . }}
+      {{- /* Use the photo's own description, then the post title, text, or date. */}}
+      {{- $alt := "" }}
+      {{- with findRESubmatch `<img[^>]*\salt="([^"]+)"` .Content 1 }}
+        {{- $alt = index (index . 0) 1 | htmlUnescape | strings.TrimPrefix "Auto-generated description: " }}
+      {{- end }}
+      {{- $alt = $alt | default (.Title | plainify | htmlUnescape) | default (.Summary | plainify | htmlUnescape | truncate 100 | htmlUnescape | strings.TrimSpace) | default (.Date.Format "January 2, 2006") }}
+      {{- range first 1 .Params.photos }}
+        <a href="{{ $page.RelPermalink }}" class="photo-tile block overflow-hidden rounded-lg">
+          <img src="{{ . }}" alt="{{ $alt }}" loading="lazy" decoding="async" class="nozoom h-full w-full object-cover">
+        </a>
+      {{- end }}
+    {{- end }}
+  </section>
+{{ end }}
