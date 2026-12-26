@@ -22,6 +22,7 @@ It serves <http://localhost:1314>. Run only one preview at a time, because each 
 ## Rules
 
 - The woodworking page uses `partials/woodworking.html`. Photos come from the page itself, so change them in Micro.blog.
+- The mural map uses `partials/murals.html` and `js/murals.js`. Photos come from the page itself, and each location comes from the file name. `scripts/prepare-murals.py` makes those files. Never put the photos in this folder.
 - Change as little as possible. To change a Blowfish template, copy it here to the same path and edit the copy.
 - When Blowfish updates, compare its new version of each file copied here. The copies are based on commit `9a417ba`.
 - Use Blowfish's existing CSS classes. Put any new rules in plain CSS, with no build step.

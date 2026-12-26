@@ -1,0 +1,43 @@
+{{- /* The mural map. Add photos to the page in Micro.blog. Each photo's location
+       comes from its file name, such as mural-39.41576n-77.41870w-1a2b3c.jpg.
+       scripts/prepare-murals.py makes files with these names. Without
+       JavaScript, the page is a plain list of photos with map links. */ -}}
+<div class="murals">
+  <header class="mt-5">
+    <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | safeHTML }}</h1>
+  </header>
+  {{- $text := replaceRE `<img[^>]*>` "" .Content | replaceRE `<p>\s*(<br\s*/?>\s*)*</p>` "" }}
+  {{- with strings.TrimSpace $text }}
+    <div class="mt-4 prose dark:prose-invert max-w-prose">{{ . | safeHTML }}</div>
+  {{- end }}
+
+  <div id="mural-map" role="region" aria-label="Map of murals" hidden></div>
+
+  <ul class="mural-list">
+    {{- range findRE `<img[^>]*>` .Content }}
+      {{- $photo := "" }}
+      {{- with findRESubmatch `\ssrc="([^"]+)"` . 1 }}{{ $photo = index (index . 0) 1 | htmlUnescape | absURL }}{{ end }}
+      {{- $alt := "" }}
+      {{- with findRESubmatch `\salt="([^"]*)"` . 1 }}{{ $alt = index (index . 0) 1 | htmlUnescape | strings.TrimPrefix "Auto-generated description: " }}{{ end }}
+      {{- $alt = $alt | default "Mural" }}
+      {{- /* Micro.blog makes the small copies, but it can't reach photos in the local preview. */}}
+      {{- $small := printf "https://micro.blog/photos/400/%s" $photo }}
+      {{- if hugo.IsServer }}{{ $small = $photo }}{{ end }}
+      {{- $lat := "" }}{{ $lng := "" }}
+      {{- with findRESubmatch `(\d+\.\d+)([ns])-(\d+\.\d+)([ew])` (lower $photo) 1 }}
+        {{- $m := index . 0 }}
+        {{- $lat = printf "%s%s" (cond (eq (index $m 2) "s") "-" "") (index $m 1) }}
+        {{- $lng = printf "%s%s" (cond (eq (index $m 4) "w") "-" "") (index $m 3) }}
+      {{- end }}
+      <li{{ if $lat }} data-lat="{{ $lat }}" data-lng="{{ $lng }}"{{ end }}>
+        <a class="mural-photo" href="{{ $photo }}"><img src="{{ $small }}" alt="{{ $alt }}" width="300" height="300" loading="lazy" decoding="async"></a>
+        {{- if $lat }}
+          <a class="mural-place text-sm" href="https://www.openstreetmap.org/?mlat={{ $lat }}&amp;mlon={{ $lng }}#map=18/{{ $lat }}/{{ $lng }}">See location<span class="sr-only"> of {{ $alt }}</span></a>
+        {{- end }}
+      </li>
+    {{- end }}
+  </ul>
+</div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous"></script>
+<script defer src="{{ "js/murals.js" | relURL }}?{{ site.Params.theme_seconds }}"></script>

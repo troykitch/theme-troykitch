@@ -1,7 +1,9 @@
-{{- /* Copy of the Blowfish page template, with a special layout for /woodworking/. */ -}}
+{{- /* Copy of the Blowfish page template, with special layouts for /woodworking/ and /murals/. */ -}}
 {{ define "main" }}
   {{- if eq .RelPermalink ("woodworking/" | relURL) }}
   {{ partial "woodworking.html" . }}
+  {{- else if eq .RelPermalink ("murals/" | relURL) }}
+  {{ partial "murals.html" . }}
   {{- else }}
   <article>
     {{- if .Title }}
