@@ -107,3 +107,78 @@
 .dark .search-dialog li a:focus {
   background: rgb(var(--color-primary-900));
 }
+
+/* Woodworking page: featured photos */
+.woodworking-featured {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 1.5rem;
+}
+.woodworking-featured > * {
+  grid-column: 1 / -1;
+}
+.woodworking-featured > img,
+.woodworking-featured > a:has(img) {
+  grid-column: auto;
+}
+/* Micro.blog may put photos inside paragraphs. Treat each photo as its own tile. */
+.woodworking-featured > p:has(img) {
+  display: contents;
+}
+.woodworking-featured br {
+  display: none;
+}
+.woodworking-featured img {
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Woodworking page: list of posts */
+.woodworking-posts {
+  display: grid;
+  gap: 1.25rem 2rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.woodworking-posts a {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+.woodworking-posts a:hover .p-name,
+.woodworking-posts a:hover .p-summary {
+  text-decoration: underline;
+}
+.woodworking-posts .p-name,
+.woodworking-posts .p-summary {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.woodworking-thumb {
+  background: rgba(var(--color-neutral-500), 0.2);
+  border-radius: 0.375rem;
+  flex: none;
+  height: 5rem;
+  overflow: hidden;
+  width: 5rem;
+}
+.woodworking-thumb img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .woodworking-featured {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .woodworking-posts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

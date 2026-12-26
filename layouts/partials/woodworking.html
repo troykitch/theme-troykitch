@@ -1,0 +1,33 @@
+{{- /* The woodworking page. Photos added to the page in Micro.blog appear in a
+       grid at the top. Every post in the woodworking category is listed below. */ -}}
+<div class="woodworking">
+  <header class="mt-5">
+    <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | safeHTML }}</h1>
+  </header>
+  {{- with .Content }}
+    <div class="woodworking-featured">{{ . }}</div>
+  {{- end }}
+  {{- with site.GetPage "/categories/woodworking" }}
+    <section class="h-feed">
+      <h2 class="p-name mt-12 text-2xl font-bold text-neutral-700 dark:text-neutral-300">All woodworking posts</h2>
+      <ul class="woodworking-posts">
+        {{- range .RegularPages.ByDate.Reverse }}
+          {{- $title := .Title | plainify | htmlUnescape }}
+          {{- $text := .Summary | plainify | htmlUnescape | truncate 80 | htmlUnescape | strings.TrimSpace }}
+          <li class="h-entry">
+            <a class="u-url" href="{{ .RelPermalink }}">
+              <span class="woodworking-thumb">
+                {{- /* Micro.blog makes the small copies. Decorative, so no description. */}}
+                {{- with .Params.photos }}<img src="https://micro.blog/photos/400/{{ index . 0 }}" alt="" width="80" height="80" loading="lazy" decoding="async">{{ end -}}
+              </span>
+              <span>
+                <span class="{{ if $title }}p-name font-bold{{ else }}p-summary{{ end }}">{{ $title | default $text | default "Photo" }}</span>
+                <time class="dt-published text-sm text-neutral-500 dark:text-neutral-400" datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "January 2, 2006" }}</time>
+              </span>
+            </a>
+          </li>
+        {{- end }}
+      </ul>
+    </section>
+  {{- end }}
+</div>
