@@ -1,7 +1,7 @@
-{{- /* Copy of the Blowfish social-links.html with Micro.blog added. */ -}}
+{{- /* Copy of the Blowfish social-links.html with Micro.blog added. That link
+       comes from your username, so it needs no setting. */ -}}
 {{- /* Each site param holds a full profile URL. Order here is display order. */ -}}
 {{- $links := slice
-  (dict "param" "social_microblog" "icon" "microblog" "label" "Micro.blog")
   (dict "param" "social_bluesky" "icon" "bluesky" "label" "Bluesky")
   (dict "param" "social_mastodon" "icon" "mastodon" "label" "Mastodon")
   (dict "param" "social_threads" "icon" "threads" "label" "Threads")
@@ -16,8 +16,19 @@
 -}}
 {{- $any := false -}}
 {{- range $links }}{{ if index site.Params .param }}{{ $any = true }}{{ end }}{{ end -}}
-{{- if or $any site.Params.social_email }}
+{{- if or $any site.Params.social_email site.Params.author.username }}
 <div class="flex flex-wrap justify-center">
+  {{- with site.Params.author.username }}
+    <a
+      class="px-1 hover:text-primary-700 dark:hover:text-primary-400"
+      href="https://micro.blog/{{ . }}"
+      target="_blank"
+      rel="me noopener noreferrer"
+      aria-label="Micro.blog"
+      title="Micro.blog">
+      {{ partial "icon.html" "microblog" }}
+    </a>
+  {{- end }}
   {{- range $link := $links }}
     {{- with index site.Params $link.param }}
       <a
